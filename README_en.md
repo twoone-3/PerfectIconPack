@@ -7,21 +7,9 @@ A perfect icon pack, built as a lightweight native Android app.
 Some Chinese applications (China) still use Android 7.1 (target < 26) icons in 2024, which results in poor performance on newer versions of Android launchers. The purpose of this icon pack is to solve this problem.
 
 # Examples
-- before:
+![Taobao](pictures/example_taobao.png)
 
-![](pictures/example_taobao0.png)
-
-- after:
-
-![](pictures/example_taobao1.png)
-
-- before:
-
-![](pictures/example_unionpay0.png)
-
-- after:
-
-![](pictures/example_unionpay1.png)
+![UnionPay](pictures/example_unionpay.png)
 
 # Usage
 Go to [Releases](https://github.com/twoone-3/PerfectIconPack/releases) to download the latest APK file. After installation, select the icon pack in the launcher.
