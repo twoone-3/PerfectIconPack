@@ -52,8 +52,17 @@ jobs:
           done
           [ "$missing" -eq 0 ] || exit 1
           if ! keytool -list -keystore "$RUNNER_TEMP/release.keystore" \
+              -storepass "$KEYSTORE_PASSWORD" >/dev/null 2>&1; then
+            echo "::error title=Invalid keystore password::Unable to open keystore with KEYSTORE_PASSWORD"
+            exit 1
+          fi
+          if ! keytool -list -keystore "$RUNNER_TEMP/release.keystore" \
               -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null 2>&1; then
-            echo "::error title=Invalid keystore credentials::Unable to open keystore or alias not found (check KEYSTORE_PASSWORD and KEY_ALIAS)"
+            aliases=$(keytool -list -keystore "$RUNNER_TEMP/release.keystore" \
+                -storepass "$KEYSTORE_PASSWORD" 2>/dev/null \
+                | grep -E "PrivateKeyEntry|SecretKeyEntry" \
+                | sed -E 's/^([^,]+),.*/\1/' | paste -sd ',' -)
+            echo "::error title=Invalid key alias::KEY_ALIAS not found. Available aliases: ${aliases:-none}"
             exit 1
           fi
 
