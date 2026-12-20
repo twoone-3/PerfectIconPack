@@ -1,7 +1,7 @@
 # Perfect Icon Pack
 [English](README.md) | [中文](README_zh.md)
 
-追求完美的图标包，使用 [candybar](https://github.com/zixpo/candybar-sample) 制作的现代图标包
+追求完美的图标包，轻量级原生 Android 应用。
 
 # 设计理念
 部分国产应用(China)在2024年仍然使用 Android 7.1 (target < 26) 的图标，因此这些软件在新版 Android 启动器上的表现并不好，这个图标包的目的是为了解决这个问题。

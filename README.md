@@ -1,7 +1,7 @@
 # Perfect Icon Pack
 [English](README.md) | [中文](README_zh.md)
 
-A perfect icon pack created using [candybar](https://github.com/zixpo/candybar-sample)
+A perfect icon pack, built as a lightweight native Android app.
 
 # Design Philosophy
 Some Chinese applications (China) still use Android 7.1 (target < 26) icons in 2024, which results in poor performance on newer versions of Android launchers. The purpose of this icon pack is to solve this problem.

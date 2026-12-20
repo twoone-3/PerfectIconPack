@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Splash Screen -->
-    <color name="splashColor">#222222</color>
+    <color name="bg">#121212</color>
+    <color name="surface">#1F2226</color>
+    <color name="text_primary">#F3F4F6</color>
+    <color name="text_secondary">#9CA3AF</color>
 </resources>
