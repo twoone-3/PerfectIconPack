@@ -36,6 +36,12 @@ jobs:
             exit 1
           fi
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          actual_sha256=$(sha256sum "$RUNNER_TEMP/release.keystore" | cut -d' ' -f1)
+          echo "Decoded keystore size: $(stat -c%s "$RUNNER_TEMP/release.keystore"), sha256: $actual_sha256"
+          if [ "$actual_sha256" != "2d05505cddbb19c9c807d90b86b668d3e7ce9faeb3a8c3032edff75e672b4629" ]; then
+            echo "::error title=Keystore mismatch::Decoded KEYSTORE_BASE64 does not match the expected keystore"
+            exit 1
+          fi
 
       - name: Validate signing secrets
         env:
@@ -51,9 +57,11 @@ jobs:
             fi
           done
           [ "$missing" -eq 0 ] || exit 1
-          if ! keytool -list -keystore "$RUNNER_TEMP/release.keystore" \
-              -storepass "$KEYSTORE_PASSWORD" >/dev/null 2>&1; then
-            echo "::error title=Invalid keystore password::Unable to open keystore with KEYSTORE_PASSWORD"
+          keystore_error=$(keytool -list -keystore "$RUNNER_TEMP/release.keystore" \
+              -storepass "$KEYSTORE_PASSWORD" 2>&1 >/dev/null)
+          if [ $? -ne 0 ]; then
+            detail=$(printf '%s' "$keystore_error" | head -n 3 | tr '\n' ' ' | cut -c1-300)
+            echo "::error title=Cannot open keystore::${detail:-keytool failed}"
             exit 1
           fi
           if ! keytool -list -keystore "$RUNNER_TEMP/release.keystore" \
