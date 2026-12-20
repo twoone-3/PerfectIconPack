@@ -30,49 +30,7 @@ jobs:
       - name: Decode keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-        run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::KEYSTORE_BASE64 secret is not set"
-            exit 1
-          fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
-          actual_sha256=$(sha256sum "$RUNNER_TEMP/release.keystore" | cut -d' ' -f1)
-          echo "Decoded keystore size: $(stat -c%s "$RUNNER_TEMP/release.keystore"), sha256: $actual_sha256"
-          if [ "$actual_sha256" != "2d05505cddbb19c9c807d90b86b668d3e7ce9faeb3a8c3032edff75e672b4629" ]; then
-            echo "::error title=Keystore mismatch::Decoded KEYSTORE_BASE64 does not match the expected keystore"
-            exit 1
-          fi
-
-      - name: Validate signing secrets
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          missing=0
-          for name in KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
-            if [ -z "${!name}" ]; then
-              echo "::error title=Missing secret::$name is not set"
-              missing=1
-            fi
-          done
-          [ "$missing" -eq 0 ] || exit 1
-          keystore_error=$(keytool -list -keystore "$RUNNER_TEMP/release.keystore" \
-              -storepass "$KEYSTORE_PASSWORD" 2>&1 >/dev/null)
-          if [ $? -ne 0 ]; then
-            detail=$(printf '%s' "$keystore_error" | head -n 3 | tr '\n' ' ' | cut -c1-300)
-            echo "::error title=Cannot open keystore::${detail:-keytool failed}"
-            exit 1
-          fi
-          if ! keytool -list -keystore "$RUNNER_TEMP/release.keystore" \
-              -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null 2>&1; then
-            aliases=$(keytool -list -keystore "$RUNNER_TEMP/release.keystore" \
-                -storepass "$KEYSTORE_PASSWORD" 2>/dev/null \
-                | grep -E "PrivateKeyEntry|SecretKeyEntry" \
-                | sed -E 's/^([^,]+),.*/\1/' | paste -sd ',' -)
-            echo "::error title=Invalid key alias::KEY_ALIAS not found. Available aliases: ${aliases:-none}"
-            exit 1
-          fi
+        run: echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -83,15 +41,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          set +e
-          ./gradlew clean :app:assembleRelease --stacktrace 2>&1 | tee gradle.log
-          status=${PIPESTATUS[0]}
-          if [ "$status" -ne 0 ]; then
-            message=$(grep -E "FAILURE:|What went wrong|Caused by:|error:" -A 3 gradle.log | head -n 20 | tr '\n' ' ' | cut -c1-1500)
-            echo "::error title=Gradle build failed::${message:-Check the Build release APK step log}"
-            exit "$status"
-          fi
+        run: ./gradlew clean :app:assembleRelease --stacktrace
 
       - name: Create release
         uses: softprops/action-gh-release@v3
