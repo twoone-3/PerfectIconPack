@@ -1,12 +1,12 @@
 # Perfect Icon Pack
-[English](README.md) | [中文](README_zh.md)
+[中文](README.md) | [English](README_en.md)
 
-追求完美的图标包，轻量级原生 Android 应用。
+A perfect icon pack, built as a lightweight native Android app.
 
-# 设计理念
-部分国产应用(China)在2024年仍然使用 Android 7.1 (target < 26) 的图标，因此这些软件在新版 Android 启动器上的表现并不好，这个图标包的目的是为了解决这个问题。
+# Design Philosophy
+Some Chinese applications (China) still use Android 7.1 (target < 26) icons in 2024, which results in poor performance on newer versions of Android launchers. The purpose of this icon pack is to solve this problem.
 
-# 示例
+# Examples
 - before:
 
 ![](pictures/example_taobao0.png)
@@ -23,11 +23,11 @@
 
 ![](pictures/example_unionpay1.png)
 
-# 使用
-前往 [Releases](https://github.com/twoone-3/PerfectIconPack/releases) 下载最新的 apk 文件，安装后在启动器中选择图标包即可。
+# Usage
+Go to [Releases](https://github.com/twoone-3/PerfectIconPack/releases) to download the latest APK file. After installation, select the icon pack in the launcher.
 
-# 鸣谢
-部分图标素材取自 https://github.com/pzcn/Perfect-Icons-Completion-Project
+# Acknowledgements
+Some icon materials are taken from https://github.com/pzcn/Perfect-Icons-Completion-Project
 
 # License
 ```
