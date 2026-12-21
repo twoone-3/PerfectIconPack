@@ -14,8 +14,8 @@ android {
         applicationId 'com.perfect.icon'
         minSdkVersion rootProject.ext.MinSdk
         targetSdkVersion rootProject.ext.TargetSdk
-        versionCode 5
-        versionName '1.1.0'
+        versionCode 6
+        versionName '1.1.1'
     }
 
     bundle {
